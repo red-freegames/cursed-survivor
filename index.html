@@ -2354,7 +2354,7 @@ function buildShare(){try{shareCanvas=makeShareImage();$('shareImg').src=shareCa
 $('shareX').onclick=()=>{const u='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText()+'\n#術式サバイバー #REDFREEGAMES\n')+'&url='+encodeURIComponent(GAME_URL);window.open(u,'_blank','noopener');sfx('tick')};
 $('shareSave').onclick=()=>{if(!shareCanvas)return;shareCanvas.toBlob(async b=>{const f=new File([b],'cursed-survivor.png',{type:'image/png'});
   // スマホは共有シート（画像付き）、それ以外は画像を保存
-  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:shareText()+'\n#術式サバイバー',url:GAME_URL});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:shareText()+'\n#術式サバイバー #REDFREEGAMES',url:GAME_URL});return}}catch(e){if(e&&e.name==='AbortError')return}
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='cursed-survivor.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},'image/png');sfx('tick')};
 
 // リザルト：術式ごとの与ダメージ・DPS・撃破数
